@@ -39,6 +39,7 @@ classifiers = [
 fable-pprl-service = "pprl_service.main:run_server"
 
 [project.urls]
+homepage = "https://github.com/ul-mds/fable"
 repository = "https://github.com/ul-mds/fable-pprl-service"
 
 [tool.poetry]

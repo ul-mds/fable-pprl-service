@@ -90,6 +90,13 @@ _weighted_attributes = [
     ),
 ]
 
+_static_attributes = [
+    StaticAttributeConfig(attribute_name="firstName"),
+    StaticAttributeConfig(attribute_name="lastName"),
+    StaticAttributeConfig(attribute_name="gender"),
+    StaticAttributeConfig(attribute_name="dateOfBirth"),
+]
+
 _T = TypeVar("_T")
 
 
@@ -127,7 +134,7 @@ def _construct_request_for(
         if mask_config.filter.type != FilterType.clk:
             attributes = _weighted_attributes
         else:
-            attributes = []
+            attributes = _static_attributes
 
     return EntityMaskRequest(config=mask_config, entities=_entities, attributes=attributes)
 
@@ -665,7 +672,7 @@ def test_with_missing_attribute_vals(test_client, filter_type):
             filter=filter_type,
         ),
         entities=_entities_with_missing_vals,
-        attributes=[] if isinstance(filter_type, CLKFilter) else _weighted_attributes,
+        attributes=_static_attributes if isinstance(filter_type, CLKFilter) else _weighted_attributes,
     )
     r = test_client.post("/mask", json=req.model_dump())
 
